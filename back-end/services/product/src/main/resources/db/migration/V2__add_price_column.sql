@@ -1,0 +1,1 @@
+ALTER TABLE product ADD COLUMN price NUMERIC(10,2);

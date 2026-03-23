@@ -1,0 +1,89 @@
+<div class="dashboard-container">
+
+  <div *ngIf="isLoading" class="loading-spinner">
+    <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+  </div>
+
+  <div class="kpi-grid" *ngIf="!isLoading">
+
+    <mat-card class="kpi-card users">
+      <mat-icon>people</mat-icon>
+      <h2>{{ summaryData.userCount }}</h2>
+      <p>Users</p>
+    </mat-card>
+
+    <mat-card class="kpi-card products">
+      <mat-icon>inventory</mat-icon>
+      <h2>{{ summaryData.productCount }}</h2>
+      <p>Products</p>
+    </mat-card>
+
+    <mat-card class="kpi-card categories">
+      <mat-icon>category</mat-icon>
+      <h2>{{ summaryData.categoryCount }}</h2>
+      <p>Categories</p>
+    </mat-card>
+
+    <mat-card class="kpi-card orders">
+      <mat-icon>receipt_long</mat-icon>
+      <h2>{{ summaryData.orderCount }}</h2>
+      <p>Orders</p>
+    </mat-card>
+
+  </div>
+</div>
+
+
+     <mat-card class="filter-card">
+    <mat-form-field appearance="outline">
+      <mat-label>From</mat-label>
+      <input matInput [matDatepicker]="fromPicker" [(ngModel)]="fromDate">
+      <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+      <mat-datepicker #fromPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>To</mat-label>
+      <input matInput [matDatepicker]="toPicker" [(ngModel)]="toDate">
+      <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+      <mat-datepicker #toPicker></mat-datepicker>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="loadSummaryData()">
+      Apply
+    </button>
+  </mat-card>
+
+<mat-card class="chart-card">
+    <h3>Top Selling Products</h3>
+    <canvas baseChart
+      [datasets]="topProductChartData"
+      [labels]="topProductLabels"
+      [options]="chartOptions"
+      [type]="chartType">
+    </canvas>
+</mat-card>
+
+<mat-card class="table-card" *ngIf="tableData.length">
+  <h3>All Product Sales</h3>
+
+  <table mat-table [dataSource]="tableData" class="mat-elevation-z2">
+
+    <!-- Product -->
+    <ng-container matColumnDef="product">
+      <th mat-header-cell *matHeaderCellDef> Product </th>
+      <td mat-cell *matCellDef="let row"> {{ row.productName }} </td>
+    </ng-container>
+
+    <!-- Quantity -->
+    <ng-container matColumnDef="quantity">
+      <th mat-header-cell *matHeaderCellDef> Units Sold </th>
+      <td mat-cell *matCellDef="let row"> {{ row.quantity }} </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['product', 'quantity']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['product', 'quantity']"></tr>
+  </table>
+</mat-card>
+
+

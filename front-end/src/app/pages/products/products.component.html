@@ -1,0 +1,67 @@
+<div class="products-page">
+  <div class="container">
+    <div class="page-header">
+      <h1>All Products</h1>
+      <p>Explore our collection of premium products</p>
+    </div>
+
+    <div class="filters">
+      <button mat-stroked-button 
+        [class.active]="selectedCategory === 'all'"
+        (click)="filterByCategory('all')">
+        All
+      </button>
+      <button mat-stroked-button 
+        *ngFor="let category of categories"
+        [class.active]="selectedCategory === category.name"
+        (click)="filterByCategory(category.name)">
+        {{ category.name }}
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="loading-spinner">
+      <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+    </div>
+
+    <div class="products-grid" *ngIf="!loading">
+      <mat-card class="product-card" *ngFor="let product of filteredProducts">
+        <img mat-card-image  [src]="product.image | base64" [alt]="product.name" (click)="viewProduct(product)">
+        <mat-card-content>
+          <span class="category">{{ product.categoryName }}</span>
+          <h3 class="product-name" (click)="viewProduct(product)">{{ product.name }}</h3>
+          <p class="product-desc">{{ product.description | slice:0:80 }}...</p>
+          <div class="product-rating">
+            <mat-icon *ngFor="let star of [1,2,3,4,5]" 
+              [class.filled]="star <= product.rating">
+              {{ star <= product.rating ? 'star' : 'star_border' }}
+            </mat-icon>
+            <span>{{ product.rating }}</span>
+          </div>
+          <div class="product-price">${{ product.price.toFixed(2) }}</div>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-raised-button color="primary" (click)="addToCart(product)">
+            <mat-icon>add_shopping_cart</mat-icon>
+            Add to Cart
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+    <div class="no-products" *ngIf="!loading && filteredProducts.length === 0">
+      <mat-icon>inventory_2</mat-icon>
+      <h3>No products found</h3>
+      <p>Try selecting a different category</p>
+    </div>
+  </div>
+  <div class="paginator-wrapper" *ngIf="!loading && productPaginationResponse">
+  <mat-paginator
+    [length]="productPaginationResponse.totalProducts"
+    [pageSize]="productPaginationResponse.pageSize"
+    [pageIndex]="productPaginationResponse.pageNumber-1"
+    [pageSizeOptions]="pageSizeOptions"
+    (page)="onPageChange($event)"
+    showFirstLastButtons>
+  </mat-paginator>
+</div>
+</div>

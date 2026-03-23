@@ -1,0 +1,12 @@
+server:
+  port: 8001
+spring:
+  data:
+    mongodb:
+      username: abhishek
+      password: abhishek
+      host: localhost
+      port: 27017
+      database: customer
+      authentication-database: admin
+

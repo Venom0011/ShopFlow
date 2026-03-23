@@ -1,0 +1,10 @@
+spring:
+  config:
+    import: optional:configserver:http://localhost:8888
+  application:
+   name: payment-service
+
+paypal:
+  client-id: AczqqS7vZUt8YcoFRyVid5THevJxmRO5CfLJ1G5-pVMCASVF_kfTOKTTbePTI1BNY9hz47xq8pvO_XrG
+  client-secret: ECN6H28f9_mmsNZkHYBhhoSdUv6dx_61tkMNu5x5jIP9W06IoFMpOpJGmcEaqvPZvoy4TjO2omIhC-bm
+  mode: sandbox

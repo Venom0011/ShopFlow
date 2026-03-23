@@ -1,0 +1,84 @@
+<div class="home">
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Discover Premium Products</h1>
+      <p class="hero-subtitle">Shop the latest trends with confidence. Quality guaranteed.</p>
+      <a routerLink="/products" class="hero-btn">Shop Now</a>
+    </div>
+    <div class="hero-decoration">
+      <div class="circle circle-1"></div>
+      <div class="circle circle-2"></div>
+      <div class="circle circle-3"></div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <div class="feature-grid">
+        <div class="feature-card">
+          <mat-icon>local_shipping</mat-icon>
+          <h3>Free Shipping</h3>
+          <p>On orders over $50</p>
+        </div>
+        <div class="feature-card">
+          <mat-icon>verified</mat-icon>
+          <h3>Quality Guaranteed</h3>
+          <p>100% authentic products</p>
+        </div>
+        <div class="feature-card">
+          <mat-icon>support_agent</mat-icon>
+          <h3>24/7 Support</h3>
+          <p>Always here to help</p>
+        </div>
+        <div class="feature-card">
+          <mat-icon>replay</mat-icon>
+          <h3>Easy Returns</h3>
+          <p>30-day return policy</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-products">
+    <div class="container">
+      <h2 class="section-title">Featured Products</h2>
+      
+      <div *ngIf="loading" class="loading-spinner">
+        <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+      </div>
+      
+      <div class="products-grid" *ngIf="!loading">
+        <mat-card class="product-card" *ngFor="let product of featuredProducts">
+          <!-- <img mat-card-image [src]="product.image" [alt]="product.name" (click)="viewProduct(product)"> -->
+          <mat-card-content>
+            <span class="category">{{ product.categoryName }}</span>
+            <h3 class="product-name" (click)="viewProduct(product)">{{ product.name }}</h3>
+            <div class="product-rating">
+              <!-- <mat-icon *ngFor="let star of [1,2,3,4,5]" 
+                [class.filled]="star <= product.rating">
+                {{ star <= product.rating ? 'star' : 'star_border' }}
+              </mat-icon> -->
+              <!-- <span>{{ product.rating }}</span> -->
+            </div>
+            <div class="product-price">${{ product.price.toFixed(2) }}</div>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-raised-button color="primary" (click)="addToCart(product)">
+              <mat-icon>add_shopping_cart</mat-icon>
+              Add to Cart
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+      
+      <div class="view-all">
+        <a routerLink="/products" mat-stroked-button color="primary">
+          View All Products
+          <mat-icon>arrow_forward</mat-icon>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  
+</div>

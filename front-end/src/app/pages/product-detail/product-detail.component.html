@@ -1,0 +1,82 @@
+<div class="product-detail-page">
+  <div class="container">
+    <div *ngIf="loading" class="loading-spinner">
+      <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+    </div>
+     <a routerLink="/products" class="back-link">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Products
+    </a>
+    <div class="product-detail" *ngIf="!loading && product">
+      <div class="product-image">
+        <img  [src]="product.image | base64" [alt]="product.name">
+      </div>
+
+      <div class="product-info">
+        <span class="category">{{ product.categoryName }}</span>
+        <h1 class="product-name">{{ product.name }}</h1>
+        
+        <div class="product-rating">
+          <div class="stars">
+            <mat-icon *ngFor="let star of [1,2,3,4,5]">
+              {{ star <= product.rating ? 'star' : 'star_border' }}
+            </mat-icon>
+          </div>
+          <span class="rating-text">{{ product.rating }} out of 5</span>
+        </div>
+
+        <div class="product-price">${{ product.price.toFixed(2) }}</div>
+
+        <p class="product-description">{{ product.description }}</p>
+
+        <div class="stock-status" [class.in-stock]="inStock()">
+          <mat-icon>{{ inStock() ? 'check_circle' : 'cancel' }}</mat-icon>
+          <span>{{ inStock() ? 'In Stock' : 'Out of Stock' }}</span>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="quantity-section">
+          <label>Quantity:</label>
+          <div class="quantity-controls">
+            <button mat-icon-button (click)="updateQuantity(-1)" [disabled]="quantity <= 1">
+              <mat-icon>remove</mat-icon>
+            </button>
+            <span class="quantity">{{ quantity }}</span>
+            <button mat-icon-button (click)="updateQuantity(1)" [disabled]="quantity >= 10">
+              <mat-icon>add</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button mat-raised-button color="primary" (click)="addToCart()" [disabled]="!inStock()">
+            <mat-icon>add_shopping_cart</mat-icon>
+            Add to Cart
+          </button>
+          <button mat-raised-button color="accent" (click)="buyNow()" [disabled]="!inStock()">
+            <mat-icon>flash_on</mat-icon>
+            Buy Now
+          </button>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <mat-icon>local_shipping</mat-icon>
+            <span>Free shipping on orders over $50</span>
+          </div>
+          <div class="feature">
+            <mat-icon>replay</mat-icon>
+            <span>30-day return policy</span>
+          </div>
+          <div class="feature">
+            <mat-icon>verified_user</mat-icon>
+            <span>1 year warranty included</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+   
+  </div>
+</div>
